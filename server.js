@@ -101,17 +101,11 @@ async function upload(req, res, url) {
   if (!UPLOAD_TOKEN || !same(req.headers['x-upload-token'] || '', UPLOAD_TOKEN)) {
     return page(res, 403, 'No', 'Not allowed.', false);
   }
-  // Uploads close for good after the real file (?final=1); a test file may come first.
-  const used = await pool.query("SELECT 1 FROM meta WHERE k = 'uploaded'");
-  if (used.rowCount) return page(res, 409, 'Already uploaded', 'Uploads are closed.', false);
-  const held = await pool.query('SELECT 1 FROM files WHERE id = 1');
-  if (held.rowCount) return page(res, 409, 'Busy', 'A file is already waiting.', false);
+  // A new upload replaces whatever is waiting and gives one fresh download.
   const data = await readBody(req, MAX_UPLOAD);
   const name = (url.searchParams.get('name') || 'app.apk').replace(/[^\w.-]/g, '_');
-  await pool.query('INSERT INTO files (id, name, data) VALUES (1, $1, $2)', [name, data]);
-  if (url.searchParams.get('final') === '1') {
-    await pool.query("INSERT INTO meta (k, v) VALUES ('uploaded', now()::text)");
-  }
+  await pool.query(`INSERT INTO files (id, name, data) VALUES (1, $1, $2)
+    ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, data = EXCLUDED.data`, [name, data]);
   res.writeHead(200, { 'Content-Type': 'text/plain' });
   res.end('stored ' + data.length + ' bytes\n');
 }
