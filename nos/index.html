@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NextOS for BlackBerry</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>
+body { background: #000; color: #fff; font-family: sans-serif; font-size: 18px; line-height: 1.4; margin: 0; padding: 32px 20px; }
+h1 { font-size: 28px; margin: 0 0 8px; }
+p { color: #999; margin: 0 0 24px; }
+input { font-size: 18px; padding: 10px; width: 240px; border: 1px solid #555; background: #111; color: #fff; }
+button { font-size: 18px; padding: 10px 20px; margin-top: 12px; border: 0; background: #fff; color: #000; }
+</style>
+</head>
+<body>
+<h1>NextOS for BlackBerry</h1>
+<p>Enter the password to download the app. The download works once.</p>
+<form method="post" action="https://nos-download.onrender.com/nos">
+<input type="password" name="password" autocomplete="off"><br>
+<button type="submit">Download</button>
+</form>
+<!-- wakes the download server while the password is typed -->
+<img src="https://nos-download.onrender.com/ping" width="1" height="1" alt="" style="position:absolute;left:-10px">
+</body>
+</html>
