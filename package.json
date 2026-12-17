@@ -1,9 +1,15 @@
 {
   "name": "nos-download",
   "private": true,
-  "description": "One-time, password-protected APK download for lukaslau.com/nos",
+  "description": "Password-protected download of the newest NextOS for BlackBerry, for lukaslau.com/nos",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
-  "dependencies": { "pg": "^8.13.1" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
 }
